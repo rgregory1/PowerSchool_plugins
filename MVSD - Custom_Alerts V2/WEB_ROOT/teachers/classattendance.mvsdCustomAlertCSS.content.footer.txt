@@ -1,0 +1,10 @@
+<!-- Sample Custom Alert CSS -->
+<style>
+
+		.mvsdCustomAlert {
+			width: 20px;
+			height: 20px;
+			margin: 0px 10px 0px 0px;
+		}
+
+</style>

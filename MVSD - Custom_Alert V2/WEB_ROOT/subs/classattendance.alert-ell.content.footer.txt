@@ -1,0 +1,48 @@
+<!-- This script adds Sample Custom Alert 01 to the attendance screen -->
+<!-- START Sample Custom Alert 01 Example -->
+
+<!-- Test to see if the user clicked into the single meeting mode (chair) to take attendance -->
+~[if#meeting1.~[gpv:pagetype]=meeting]
+
+	<!-- If the user clicked into the chair, this script will run and add the student clickable alert icons to the student alert information box -->
+	<script language="javascript">
+
+		//The variable created in this function will be an array containing the student and course info needed to add the alerts to the correct rows on the attendance screen
+		//The query pulls a student list for any students in the class who meet the alert criteria for Custom Alert 1
+
+		$j(function(){
+
+			//Function step 1
+			//Build the variable containing the ccid and studentsdcid for each student in the section who meets the alert criteria
+		
+			var alertRows01 = {
+				~[tlist_sql;
+					SELECT
+						cc.id,
+						s.id
+					FROM cc cc
+					JOIN students s	ON s.id = cc.studentid
+					JOIN studentcorefields scf on s.dcid = scf.studentsdcid
+					WHERE cc.sectionid = ~(gpv.sectionid;sqlText)
+						AND TO_DATE('~(gpv.att_date;sqlText)','~[datetext:mmddyyyy]') BETWEEN cc.dateenrolled and cc.dateleft-1
+						AND scf.lep_status = 'Y']
+					"~(1)":"~(2)",
+				[/tlist_sql]"":""
+			};
+
+			//Function step 2
+			//The next function reads through the array created above and uses that information to add the alerts to the student alert information box
+			//In your custom alert you will replace alerts/sampleCustomAlert01.html with the name and location of your image file
+			//In your custom alert you will replace custom_alerts/speech-bubble.svg with the name and location of your image file
+		
+			$j.each(alertRows01, function(ccid, stuid) { 
+				$j('tr[id=ccid_' + ccid + '] td:eq(1)').append('&nbsp;<a href="/subs/alerts/alert-ell.html?sid='+ stuid +'" class="dialogM"  title="alert-ell"><img src="/images/mvsdCustomAlert/speech-bubble.svg" alt="alert ELL"  class="mvsdCustomAlert"></a>');
+			});
+
+		});
+
+	</script>
+
+[/if#meeting1]
+
+<!-- END Sample Custom Alert 01 Example -->
